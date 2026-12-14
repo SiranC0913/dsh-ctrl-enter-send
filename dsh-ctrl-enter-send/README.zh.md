@@ -19,3 +19,7 @@
 ## 兼容版本
 
 DeepSeek Harness `0.3.0-rc.2`。
+
+## 图标
+
+插件图标使用 Lucide 的 `corner-down-left`，遵循 ISC 许可；完整声明见 `THIRD_PARTY_NOTICES.md`。

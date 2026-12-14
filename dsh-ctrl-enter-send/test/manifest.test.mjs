@@ -25,7 +25,7 @@ test('manifest declares the client, bundle patch, locales, icon, and compatibili
       assert.ok(existsSync(new URL(target, ROOT)), `missing export ${subpath}: ${target}`)
     }
   }
-  for (const required of ['index.js', 'client.js', 'cordis.patch.yml', 'locale/zh.json', 'locale/en.json', 'icon.svg', 'README.md', 'README.zh.md', 'LICENSE']) {
+  for (const required of ['index.js', 'client.js', 'cordis.patch.yml', 'locale/zh.json', 'locale/en.json', 'icon.svg', 'README.md', 'README.zh.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md']) {
     assert.ok(packageJson.files.includes(required) || packageJson.files.includes('locale/*.json') && required.startsWith('locale/'), `files must retain ${required}`)
     assert.ok(existsSync(new URL(required, ROOT)), `missing file ${required}`)
   }
@@ -45,7 +45,25 @@ test('metadata locales and icon are valid packaged resources', () => {
   assert.ok(!('detail' in zh.meta), 'no missing optional detail document is declared')
 
   const icon = readFileSync(new URL('icon.svg', ROOT), 'utf8')
-  assert.match(icon, /^<svg[^>]*width="36"[^>]*height="36"[^>]*viewBox="0 0 36 36"/)
-  assert.ok(!/<(?:script|style|foreignObject|image)\b/i.test(icon))
+  assert.match(icon, /^<!-- @license lucide-static v\d+\.\d+\.\d+ - ISC -->/)
+  const svgTag = icon.match(/<svg\b([^>]*)>/s)?.[1] ?? ''
+  assert.match(svgTag, /class="lucide lucide-corner-down-left"/)
+  assert.match(svgTag, /\bwidth="36"/)
+  assert.match(svgTag, /\bheight="36"/)
+  assert.match(svgTag, /\bviewBox="0 0 24 24"/)
+  assert.match(svgTag, /\bfill="none"/)
+  assert.match(svgTag, /\bstroke="#4176E6"/)
+  assert.match(svgTag, /\bstroke-linecap="round"/)
+  assert.match(svgTag, /\bstroke-linejoin="round"/)
+  assert.ok(icon.includes('<path d="M20 4v7a4 4 0 0 1-4 4H4" />'))
+  assert.ok(icon.includes('<path d="m9 10-5 5 5 5" />'))
+  assert.ok(!/<(?:script|style|foreignObject|image|text)\b/i.test(icon))
   assert.ok(statSync(new URL('icon.svg', ROOT)).size < 256 * 1024)
+
+  const thirdParty = readFileSync(new URL('THIRD_PARTY_NOTICES.md', ROOT), 'utf8')
+  assert.match(thirdParty, /Lucide `corner-down-left` icon from `lucide-static` v1\.91\.0/)
+  assert.match(thirdParty, /ISC License/)
+  assert.match(thirdParty, /Lucide Icons and Contributors/)
+  assert.match(thirdParty, /Feather project/)
+  assert.match(thirdParty, /MIT License/)
 })

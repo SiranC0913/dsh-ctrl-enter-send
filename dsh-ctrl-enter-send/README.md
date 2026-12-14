@@ -22,6 +22,10 @@
 
 DeepSeek Harness `0.3.0-rc.2`。
 
+### 图标
+
+插件图标使用 Lucide 的 `corner-down-left`，遵循 ISC 许可；完整声明见 `THIRD_PARTY_NOTICES.md`。
+
 ## English
 
 A DeepSeek Harness plugin that makes the composer send with `Ctrl + Enter` and insert a line break with `Enter` or `Shift + Enter`.
@@ -48,4 +52,4 @@ DeepSeek Harness `0.3.0-rc.2`.
 
 - `client.js` — the settings row and keyboard guard.
 - `index.js` — the persisted Host preference.
-- `icon.svg` — the plugin icon.
+- `icon.svg` — Lucide `corner-down-left`, licensed under ISC and Feather MIT terms; see `THIRD_PARTY_NOTICES.md`.
