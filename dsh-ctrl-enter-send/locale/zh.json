@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ctrl + Enter 发送",
+    "description": "在发送框用 Ctrl + Enter 发送提示词，Enter 与 Shift + Enter 换行。可在通用设置的「交互与快捷键」首行开启或关闭。"
+  }
+}

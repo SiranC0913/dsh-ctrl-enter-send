@@ -1,0 +1,13 @@
+# Local research notes and extracted reference sources
+.research/
+
+# Installable archive (rebuilt for each release)
+*.zip
+
+# Runtime and tooling artifacts
+node_modules/
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db

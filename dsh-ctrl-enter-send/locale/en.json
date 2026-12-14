@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Send with Ctrl + Enter",
+    "description": "Send prompts with Ctrl + Enter and use Enter or Shift + Enter for new lines. Turn it on or off from the first row of Interaction and shortcuts in General settings."
+  }
+}
