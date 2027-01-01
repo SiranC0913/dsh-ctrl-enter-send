@@ -7,9 +7,10 @@ const packageJson = JSON.parse(readFileSync(new URL('package.json', ROOT), 'utf8
 
 test('manifest declares the client, bundle patch, locales, icon, and compatibility range', () => {
   assert.equal(packageJson.name, '@local/dsh-ctrl-enter-send')
+  assert.equal(packageJson.version, '1.0.1')
   assert.equal(packageJson.private, true)
   assert.equal(packageJson.type, 'module')
-  assert.equal(packageJson.engines.dsh, '^0.3.0-rc.2')
+  assert.equal(packageJson.engines.dsh, '^0.4.0-rc.2')
   assert.equal(packageJson.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(packageJson.dsh.client.platform, 'web')
   assert.equal(packageJson.dsh.client.immediately, true)
