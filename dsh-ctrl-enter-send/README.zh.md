@@ -18,7 +18,7 @@
 
 ## 兼容版本
 
-DeepSeek Harness `0.3.0-rc.2`。
+DeepSeek Harness `^0.4.0-rc.2`（已在 `0.4.0-rc.2` 验证）。
 
 ## 图标
 

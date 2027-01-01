@@ -11,7 +11,7 @@
 
 ## 安装
 
-需要 DeepSeek Harness `0.3.0-rc.2`。
+需要 DeepSeek Harness `^0.4.0-rc.2`（已在 `0.4.0-rc.2` 验证）。
 
 克隆本仓库后，在 DSH 的“插件 → 添加插件”中选择 [`dsh-ctrl-enter-send`](./dsh-ctrl-enter-send) 目录。详细说明见该目录下的 [中文说明](./dsh-ctrl-enter-send/README.zh.md) 与 [English README](./dsh-ctrl-enter-send/README.md)。
 

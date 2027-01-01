@@ -46,7 +46,7 @@ The switch lives in DSH's Host user-settings layer, so it follows the profile an
 
 ### Compatibility
 
-DeepSeek Harness `0.3.0-rc.2`.
+DeepSeek Harness `^0.4.0-rc.2` (verified with `0.4.0-rc.2`).
 
 ## Files
 
